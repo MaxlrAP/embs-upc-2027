@@ -1,0 +1,6 @@
+---
+interface Props { etiqueta: string; titulo: string }
+const { etiqueta, titulo } = Astro.props;
+---
+<span class="pill">{etiqueta}</span>
+<h2 class="mt-3.5 mb-8 text-[clamp(30px,4vw,42px)] leading-tight font-bold tracking-tight">{titulo}</h2>

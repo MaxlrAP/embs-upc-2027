@@ -1,0 +1,17 @@
+---
+import { navegacion } from '../data/contenido';
+---
+<header class="relative z-20 pt-5">
+  <div class="contenedor">
+    <div class="glass flex flex-wrap items-center justify-between gap-4 !rounded-full py-3 pr-3.5 pl-5">
+      <div class="flex items-center gap-2.5 font-bold">
+        <span class="rounded-[10px] bg-embs px-2.5 py-1.5 font-display text-sm text-white">EMBS</span>
+        IEEE EMBS UPC · 2027
+      </div>
+      <nav aria-label="Secciones" class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+        {navegacion.map((l) => <a href={l.href} class="!text-tinta no-underline hover:!text-embs">{l.texto}</a>)}
+      </nav>
+      <a href="#votar" class="rounded-full bg-embs px-5 py-3 text-sm font-bold !text-white no-underline hover:bg-embs-oscuro">Cómo votar</a>
+    </div>
+  </div>
+</header>

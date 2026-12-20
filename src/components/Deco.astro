@@ -1,0 +1,6 @@
+---
+// Objeto 3D decorativo que va detrás de los paneles de vidrio
+interface Props { src: { src: string }; style: string }
+const { src, style } = Astro.props;
+---
+<img class="deco" src={src.src} alt="" aria-hidden="true" loading="lazy" decoding="async" style={style} />

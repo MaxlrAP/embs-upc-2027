@@ -1,0 +1,17 @@
+---
+import { redes, creditos } from '../data/contenido';
+---
+<footer class="relative pb-10">
+  <div class="contenedor">
+    <div class="glass flex flex-wrap items-center justify-between gap-5 !rounded-[20px] px-7 py-[22px] text-sm">
+      <div class="font-semibold">IEEE EMBS UPC · Plan de trabajo 2027 <span class="font-normal text-texto-suave">· {creditos.fotos}</span></div>
+      <nav aria-label="Redes" class="flex flex-wrap gap-5">
+        {redes.map((r) => <a href={r.href} target="_blank" rel="noopener">{r.texto}</a>)}
+      </nav>
+    </div>
+  </div>
+  <div class="contenedor mt-4 text-center text-sm font-medium text-texto-suave">
+    {creditos.diseno}
+    <a href={creditos.github} target="_blank" rel="noopener" class="ml-2.5 font-semibold">GitHub {creditos.githubUsuario} ↗</a>
+  </div>
+</footer>

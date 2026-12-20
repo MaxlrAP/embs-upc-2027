@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Fondo from '../components/Fondo.astro';
+import Nav from '../components/Nav.astro';
+import Carrusel from '../components/Carrusel.astro';
+import Proposito from '../components/Proposito.astro';
+import Metas from '../components/Metas.astro';
+import Lineas from '../components/Lineas.astro';
+import Actividades from '../components/Actividades.astro';
+import Finanzas from '../components/Finanzas.astro';
+import Equipo from '../components/Equipo.astro';
+import HojaRuta from '../components/HojaRuta.astro';
+import Votar from '../components/Votar.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base>
+  <div class="relative overflow-hidden">
+    <Fondo />
+    <Nav />
+    <main>
+      <Carrusel />
+      <Proposito />
+      <Metas />
+      <Lineas />
+      <Actividades />
+      <Finanzas />
+      <Equipo />
+      <HojaRuta />
+      <Votar />
+    </main>
+    <Footer />
+  </div>
+</Base>
