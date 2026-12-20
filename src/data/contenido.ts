@@ -21,12 +21,12 @@ export const sitio = {
 };
 
 export const navegacion = [
+  { texto: 'Equipo', href: '#equipo' },
   { texto: 'Propósito', href: '#proposito' },
   { texto: 'Metas', href: '#metas' },
   { texto: 'Líneas', href: '#lineas' },
   { texto: 'Actividades', href: '#actividades' },
   { texto: 'Finanzas', href: '#finanzas' },
-  { texto: 'Equipo', href: '#equipo' },
 ];
 
 export const cifrasHero = [
