@@ -20,6 +20,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 96px; }
   body { @apply bg-fondo font-sans text-tinta antialiased; }
   h1, h2, h3 { @apply font-display; }
   a { @apply text-embs; }
@@ -123,4 +124,19 @@
   html { scroll-behavior: auto; }
   .slide-activa { animation: none; }
   .glass, .glass:hover { transition: none; transform: none; }
+}
+
+/* Cajas de contenido: al pasar el cursor toman el color EMBS */
+@utility caja {
+  transition: background 0.35s ease, border-color 0.35s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  &:hover {
+    background: linear-gradient(135deg, rgb(176 50 175 / 0.86), rgb(122 22 124 / 0.82));
+    border-color: rgb(255 255 255 / 0.35);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 30px 70px -18px rgb(94 18 96 / 0.5);
+  }
+  &:hover :is(h3, div, span, a, li) { color: #fff; }
+  &:hover :is(p, li, .text-texto-suave) { color: #F3B8F2; }
+  & :is(h3, div, p, span, a, li) { transition: color 0.35s ease; }
 }

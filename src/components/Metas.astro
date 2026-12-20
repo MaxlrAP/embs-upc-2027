@@ -11,7 +11,7 @@ import { metas } from '../data/contenido';
     <p class="-mt-5 mb-8 max-w-[720px] text-[17px] leading-relaxed text-texto-suave">Cada meta sale del plan de trabajo y se medirá con indicadores, evaluaciones semestrales y registro en IEEE vTools.</p>
     <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] gap-[18px]">
       {metas.map((m) => (
-        <div class:list={[m.destacado ? 'hot' : 'glass', '!rounded-[20px] p-6']}>
+        <div class:list={[m.destacado ? 'hot' : 'glass', 'caja !rounded-[20px] p-6']}>
           <div class="font-display text-4xl font-bold">{m.valor}</div>
           <div class:list={['mt-1.5 text-[15px] leading-normal', m.destacado ? 'text-embs-suave' : 'text-texto-suave']}>{m.texto}</div>
         </div>

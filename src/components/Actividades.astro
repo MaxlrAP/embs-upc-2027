@@ -7,7 +7,7 @@ import { eventos, visitas } from '../data/contenido';
     <Encabezado etiqueta="Programación 2027" titulo="Eventos y programas" />
     <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-[22px]">
       {eventos.map((e) => (
-        <article class:list={[e.destacado ? 'hot !rounded-3xl' : 'glass', 'p-[26px]']}>
+        <article class:list={[e.destacado ? 'hot !rounded-3xl' : 'glass', 'caja p-[26px]']}>
           <div class:list={['text-[13px] font-semibold', e.destacado ? 'text-embs-suave' : 'text-embs']}>{e.fecha}</div>
           <h3 class="my-2 text-[21px] font-bold">{e.titulo}</h3>
           <p class:list={['text-[15px] leading-normal', e.destacado ? 'text-embs-suave' : 'text-texto-suave']}>{e.texto}</p>

@@ -12,9 +12,10 @@ import Equipo from '../components/Equipo.astro';
 import HojaRuta from '../components/HojaRuta.astro';
 import Votar from '../components/Votar.astro';
 import Footer from '../components/Footer.astro';
+import Subir from '../components/Subir.astro';
 ---
 <Base>
-  <div class="relative overflow-hidden">
+  <div id="inicio" class="relative overflow-x-clip">
     <Fondo />
     <Nav />
     <main>
@@ -29,5 +30,6 @@ import Footer from '../components/Footer.astro';
       <Votar />
     </main>
     <Footer />
+    <Subir />
   </div>
 </Base>

@@ -1,0 +1,16 @@
+<a href="#inicio" class="fixed right-5 bottom-5 z-40 flex size-12 translate-y-4 items-center justify-center rounded-full border border-white/70 bg-embs !text-white no-underline opacity-0 shadow-[0_12px_30px_rgb(94_18_96/.35)] transition duration-300 pointer-events-none hover:bg-embs-oscuro" aria-label="Volver arriba" data-subir>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6" /></svg>
+</a>
+<script>
+  const b = document.querySelector<HTMLElement>('[data-subir]');
+  if (b) {
+    const act = () => {
+      const v = scrollY > 600;
+      b.classList.toggle('opacity-0', !v);
+      b.classList.toggle('pointer-events-none', !v);
+      b.classList.toggle('translate-y-4', !v);
+    };
+    addEventListener('scroll', act, { passive: true });
+    act();
+  }
+</script>

@@ -7,7 +7,7 @@ import { hojaDeRuta } from '../data/contenido';
     <Encabezado etiqueta="Hoja de ruta" titulo="Un año en dos etapas" />
     <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] gap-[22px]">
       {hojaDeRuta.map((e) => (
-        <article class="glass p-[30px]">
+        <article class="glass caja p-[30px]">
           <h3 class="text-[26px] font-bold">{e.periodo} · <span class="text-embs">{e.etapa}</span></h3>
           <ul class="mt-3 text-[15px] leading-[1.95] text-texto-suave">
             {e.hitos.map((h) => <li>{h}</li>)}
