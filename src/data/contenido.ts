@@ -1,5 +1,10 @@
 // Todo el texto de la página está aquí: para actualizar un dato, edita este archivo.
 import marcos from '../assets/fotos/marcos-pari.jpg';
+import rosangela from '../assets/fotos/rosangela-yampufe.jpg';
+import carla from '../assets/fotos/carla-vilchez.jpg';
+import jose from '../assets/fotos/jose-barrera.jpg';
+import sami from '../assets/fotos/sami-figueroa.jpg';
+import andrea from '../assets/fotos/andrea-paz.jpg';
 import arduino from '../assets/fotos/arduino.jpg';
 import resonancia from '../assets/fotos/resonancia.jpg';
 import protesis from '../assets/fotos/protesis.jpg';
@@ -106,12 +111,12 @@ export const finanzas = [
 
 // Para agregar una foto: guárdala en src/assets/fotos e impórtala arriba, como la de Marcos.
 export const equipo = [
-  { cargo: 'Presidenta', nombre: 'Rosángela Yampufé Pacheco', bio: 'Secretaria de IEEE EMBS UPC en 2026. Top 5 en la Ideatón BioSolve 2025 y póster reconocido en el IEEE ISC R9 2026.' },
-  { cargo: 'Vicepresidenta', nombre: 'Carla Vílchez Lapa', bio: 'Secretaria y vicepresidenta en 2026, subdirectora de RAS Insight y finalista de PASKA y BioSolve 2025.', linkedin: 'https://www.linkedin.com/in/carla-alessandra-vilchez-lapa-7849a52b8/' },
-  { cargo: 'Vicepresidente', nombre: 'José Barrera Escobar', bio: 'Más de tres años en IEEE; fue vicepresidente y director de Proyectos de la Rama Estudiantil IEEE UPC.' },
-  { cargo: 'Secretaria', nombre: 'Sami Figueroa López', bio: 'Enfocada en biomateriales, con experiencia en investigación, redacción científica y hackathons.', linkedin: 'https://www.linkedin.com/in/sami-danna-victoria-figueroa-l%C3%B3pez-859595376/' },
+  { cargo: 'Presidenta', nombre: 'Rosángela Yampufé Pacheco', bio: 'Secretaria de IEEE EMBS UPC en 2026. Top 5 en la Ideatón BioSolve 2025 y póster reconocido en el IEEE ISC R9 2026.', foto: rosangela },
+  { cargo: 'Vicepresidenta', nombre: 'Carla Vílchez Lapa', bio: 'Secretaria y vicepresidenta en 2026, subdirectora de RAS Insight y finalista de PASKA y BioSolve 2025.', linkedin: 'https://www.linkedin.com/in/carla-alessandra-vilchez-lapa-7849a52b8/', foto: carla },
+  { cargo: 'Vicepresidente', nombre: 'José Barrera Escobar', bio: 'Más de tres años en IEEE; fue vicepresidente y director de Proyectos de la Rama Estudiantil IEEE UPC.', foto: jose },
+  { cargo: 'Secretaria', nombre: 'Sami Figueroa López', bio: 'Enfocada en biomateriales, con experiencia en investigación, redacción científica y hackathons.', linkedin: 'https://www.linkedin.com/in/sami-danna-victoria-figueroa-l%C3%B3pez-859595376/', foto: sami },
   { cargo: 'Tesorero', nombre: 'Marcos Pari Menéndez', bio: 'Coordinador de Proyectos e Investigación en 2026, becario de Beca 18 y fundador de KUBO Studio. Busca una gestión financiera ordenada, transparente y sostenible.', linkedin: 'https://www.linkedin.com/in/alejandroparimenendez/', foto: marcos, destacado: true },
-  { cargo: 'Webmaster', nombre: 'Andrea Paz Gómez', bio: 'Interesada en biomecánica y prótesis, con experiencia en gestión digital, diseño de contenido y programación.', linkedin: 'https://www.linkedin.com/in/andrea-paz-2598133a0/' },
+  { cargo: 'Webmaster', nombre: 'Andrea Paz Gómez', bio: 'Interesada en biomecánica y prótesis, con experiencia en gestión digital, diseño de contenido y programación.', linkedin: 'https://www.linkedin.com/in/andrea-paz-2598133a0/', foto: andrea },
 ];
 
 export const advisor = {
