@@ -4,9 +4,9 @@ import adn from '../assets/deco/adn.svg';
 import molecula from '../assets/deco/molecula.svg';
 import ecg from '../assets/deco/ecg.svg';
 import Deco from './Deco.astro';
-import { equipo, lineas, sitio } from '../data/contenido';
+import laboratorio from '../assets/fotos/laboratorio.jpg';
+import { lineas, sitio } from '../data/contenido';
 
-const nombre = (n: string) => n.split(' ')[0];
 
 const total = 4;
 ---
@@ -35,22 +35,8 @@ const total = 4;
               <a href={sitio.planPdf} target="_blank" rel="noopener" class="tile !rounded-[14px] px-6 py-4 font-semibold !text-tinta no-underline">Ver plan de trabajo</a>
             </div>
           </div>
-          <div class="tile w-full min-w-0 flex-[1_1_340px] !rounded-3xl p-5 sm:p-6 lg:max-w-[440px]">
-            <div class="mb-5 flex items-baseline justify-between gap-3">
-              <span class="font-display text-lg font-bold text-embs">{sitio.lista}</span>
-              <span class="text-[13px] font-medium text-texto-suave">Directiva 2027</span>
-            </div>
-            <ul class="grid grid-cols-3 gap-x-2 gap-y-5" aria-label="Integrantes de la lista">
-              {equipo.map((p) => (
-                <li class="flex flex-col items-center text-center">
-                  {p.foto && (
-                    <Image src={p.foto} alt="" widths={[96, 192]} sizes="96px" class="size-16 rounded-full object-cover object-[center_20%] ring-4 ring-white/80 shadow-[0_10px_24px_-8px_rgb(94_18_96/.45)] sm:size-[84px]" loading="eager" />
-                  )}
-                  <span class="mt-2.5 text-sm leading-tight font-semibold">{nombre(p.nombre)}</span>
-                  <span class="mt-0.5 text-xs leading-tight font-medium text-embs">{p.cargo}</span>
-                </li>
-              ))}
-            </ul>
+          <div class="tile w-full min-w-0 flex-[1_1_320px] !rounded-3xl p-2.5 lg:max-w-[440px]">
+            <Image src={laboratorio} alt="Ingeniero biomédico trabajando con un microscopio en un laboratorio" widths={[480, 880]} sizes="(min-width: 1024px) 440px, 100vw" class="block aspect-[4/3] w-full rounded-2xl object-cover object-[center_45%]" loading="eager" />
           </div>
         </div>
 
