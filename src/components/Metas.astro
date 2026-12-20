@@ -4,16 +4,16 @@ import Deco from './Deco.astro';
 import ecg from '../assets/deco/ecg.svg';
 import { metas } from '../data/contenido';
 ---
-<section id="metas" class="relative py-16">
+<section id="metas" class="relative py-12 md:py-16">
   <Deco src={ecg} style="width:100%;left:0;top:240px;opacity:.85" />
   <div class="contenedor">
     <Encabezado etiqueta="Objetivos 2027" titulo="Metas concretas y medibles" />
     <p class="-mt-5 mb-8 max-w-[720px] text-[17px] leading-relaxed text-texto-suave">Cada meta sale del plan de trabajo y se medirá con indicadores, evaluaciones semestrales y registro en IEEE vTools.</p>
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] gap-[18px]">
+    <div class="grid grid-cols-2 gap-3 sm:gap-[18px] lg:grid-cols-4">
       {metas.map((m) => (
-        <div class:list={[m.destacado ? 'hot' : 'glass', 'caja !rounded-[20px] p-6']}>
-          <div class="font-display text-4xl font-bold">{m.valor}</div>
-          <div class:list={['mt-1.5 text-[15px] leading-normal', m.destacado ? 'text-embs-suave' : 'text-texto-suave']}>{m.texto}</div>
+        <div class='glass caja !rounded-[20px] p-4 sm:p-6'>
+          <div class="font-display text-3xl font-bold sm:text-4xl">{m.valor}</div>
+          <div class='mt-1.5 text-[15px] leading-normal text-texto-suave'>{m.texto}</div>
         </div>
       ))}
     </div>

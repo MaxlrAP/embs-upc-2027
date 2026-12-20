@@ -1,17 +1,41 @@
 ---
 import { navegacion } from '../data/contenido';
 ---
-<header class="relative z-30 pt-5 md:sticky md:top-0 md:pt-3">
+<header class="sticky top-0 z-30 pt-3 md:pt-4">
   <div class="contenedor">
-    <div class="glass flex flex-wrap items-center justify-between gap-4 !rounded-full py-3 pr-3.5 pl-5">
-      <a href="#inicio" class="flex items-center gap-2.5 font-bold !text-tinta no-underline" aria-label="Volver al inicio">
-        <span class="rounded-[10px] bg-embs px-2.5 py-1.5 font-display text-sm text-white">EMBS</span>
-        IEEE EMBS UPC · 2027
-      </a>
-      <nav aria-label="Secciones" class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
-        {navegacion.map((l) => <a href={l.href} class="!text-tinta no-underline hover:!text-embs">{l.texto}</a>)}
+    <div class="glass !rounded-[28px] py-2.5 pr-2.5 pl-4 lg:!rounded-full lg:py-3 lg:pr-3.5 lg:pl-5" data-menu>
+      <div class="flex items-center justify-between gap-3">
+        <a href="#inicio" class="flex min-w-0 items-center gap-2.5 font-bold !text-tinta no-underline" aria-label="Volver al inicio">
+          <span class="rounded-[10px] bg-embs px-2.5 py-1.5 font-display text-sm text-white">EMBS</span>
+          <span class="hidden sm:inline">IEEE EMBS UPC · 2027</span><span class="sm:hidden">UPC 2027</span>
+        </a>
+        <nav aria-label="Secciones" class="hidden gap-5 text-sm font-medium lg:flex">
+          {navegacion.map((l) => <a href={l.href} class="!text-tinta no-underline hover:!text-embs">{l.texto}</a>)}
+        </nav>
+        <div class="flex shrink-0 items-center gap-2">
+          <a href="#votar" class="rounded-full bg-embs px-4 py-2.5 text-sm font-bold !text-white no-underline hover:bg-embs-oscuro lg:px-5 lg:py-3">Cómo votar</a>
+          <button type="button" class="flex size-10 cursor-pointer items-center justify-center rounded-full border border-embs/20 bg-white/70 text-embs lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-menu-boton>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="menu-movil" aria-label="Secciones" class="hidden flex-col gap-1 pt-3 pb-1 lg:!hidden" data-menu-lista>
+        {navegacion.map((l) => <a href={l.href} class="rounded-xl px-3 py-2.5 font-medium !text-tinta no-underline hover:bg-white/60">{l.texto}</a>)}
       </nav>
-      <a href="#votar" class="rounded-full bg-embs px-5 py-3 text-sm font-bold !text-white no-underline hover:bg-embs-oscuro">Cómo votar</a>
     </div>
   </div>
 </header>
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('[data-menu-boton]');
+  const lista = document.querySelector<HTMLElement>('[data-menu-lista]');
+  if (boton && lista) {
+    const poner = (abierto: boolean) => {
+      lista.classList.toggle('hidden', !abierto);
+      lista.classList.toggle('flex', abierto);
+      boton.setAttribute('aria-expanded', String(abierto));
+      boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    };
+    boton.addEventListener('click', () => poner(lista.classList.contains('hidden')));
+    lista.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => poner(false)));
+  }
+</script>

@@ -1,25 +1,26 @@
 ---
 import { Image } from 'astro:assets';
-import laboratorio from '../assets/fotos/laboratorio.jpg';
 import adn from '../assets/deco/adn.svg';
 import molecula from '../assets/deco/molecula.svg';
 import ecg from '../assets/deco/ecg.svg';
 import Deco from './Deco.astro';
-import { cifrasHero, lineas, sitio } from '../data/contenido';
+import { equipo, lineas, sitio } from '../data/contenido';
+
+const nombre = (n: string) => n.split(' ')[0];
 
 const total = 4;
 ---
-<section class="relative pt-10 pb-18" aria-roledescription="carrusel" aria-label="Presentación de la lista">
+<section class="relative pt-6 pb-12 md:pt-10 md:pb-18" aria-roledescription="carrusel" aria-label="Presentación de la lista">
   <Deco src={adn} style="width:200px;top:10px;right:7%" />
   <Deco src={molecula} style="width:320px;bottom:10px;left:6%" />
   <Deco src={ecg} style="width:100%;left:0;bottom:190px;opacity:.8" />
 
   <div class="contenedor">
-    <div class="glass !rounded-[32px] px-6 pt-10 pb-7 sm:px-12 sm:pt-12" data-carrusel>
-      <div class="min-h-[420px]" aria-live="off" data-pista>
+    <div class="glass !rounded-[28px] px-5 pt-7 pb-5 sm:!rounded-[32px] sm:px-12 sm:pt-12 sm:pb-7" data-carrusel>
+      <div class="grid" aria-live="off" data-pista>
 
         <!-- 1 · Portada -->
-        <div class="slide-activa flex flex-wrap items-center gap-10" role="group" aria-roledescription="diapositiva" aria-label={`1 de ${total}`} data-slide>
+        <div class="slide slide-visible flex flex-wrap items-center gap-8 md:gap-10" role="group" aria-roledescription="diapositiva" aria-label={`1 de ${total}`} data-slide>
           <div class="min-w-0 flex-[999_1_520px]">
             <span class="pill">Elecciones IEEE EMBS UPC · Gestión 2027</span>
             <h1 class="mt-5 mb-5 text-[clamp(38px,5vw,60px)] leading-[1.05] font-bold tracking-tight">
@@ -34,13 +35,27 @@ const total = 4;
               <a href={sitio.planPdf} target="_blank" rel="noopener" class="tile !rounded-[14px] px-6 py-4 font-semibold !text-tinta no-underline">Ver plan de trabajo</a>
             </div>
           </div>
-          <div class="tile min-w-0 max-w-[440px] flex-[1_1_320px] !rounded-3xl p-2.5">
-            <Image src={laboratorio} alt="Ingeniero biomédico trabajando con un microscopio en un laboratorio" widths={[480, 880]} sizes="(min-width: 1024px) 440px, 100vw" class="block aspect-[4/3] w-full rounded-2xl object-cover object-[center_45%]" loading="eager" />
+          <div class="tile w-full min-w-0 flex-[1_1_340px] !rounded-3xl p-5 sm:p-6 lg:max-w-[440px]">
+            <div class="mb-5 flex items-baseline justify-between gap-3">
+              <span class="font-display text-lg font-bold text-embs">{sitio.lista}</span>
+              <span class="text-[13px] font-medium text-texto-suave">Directiva 2027</span>
+            </div>
+            <ul class="grid grid-cols-3 gap-x-2 gap-y-5" aria-label="Integrantes de la lista">
+              {equipo.map((p) => (
+                <li class="flex flex-col items-center text-center">
+                  {p.foto && (
+                    <Image src={p.foto} alt="" widths={[96, 192]} sizes="96px" class="size-16 rounded-full object-cover object-[center_20%] ring-4 ring-white/80 shadow-[0_10px_24px_-8px_rgb(94_18_96/.45)] sm:size-[84px]" loading="eager" />
+                  )}
+                  <span class="mt-2.5 text-sm leading-tight font-semibold">{nombre(p.nombre)}</span>
+                  <span class="mt-0.5 text-xs leading-tight font-medium text-embs">{p.cargo}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
         <!-- 2 · Eventos -->
-        <div class="flex flex-wrap items-center gap-10" role="group" aria-roledescription="diapositiva" aria-label={`2 de ${total}`} data-slide hidden>
+        <div class="slide flex flex-wrap items-center gap-8 md:gap-10" role="group" aria-roledescription="diapositiva" aria-label={`2 de ${total}`} data-slide>
           <div class="min-w-0 flex-[1_1_380px]">
             <span class="pill">Eventos emblemáticos</span>
             <h2 class="mt-5 mb-4 text-[clamp(34px,4.4vw,52px)] leading-[1.05] font-bold tracking-tight">Tres grandes eventos en 2027</h2>
@@ -50,12 +65,12 @@ const total = 4;
           <div class="grid min-w-0 flex-[999_1_520px] grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
             <div class="tile caja p-5"><div class="text-[13px] font-bold text-embs">Abril</div><h3 class="my-2 text-xl font-bold">National Biomechanics Day</h3><p class="text-[15px] leading-normal text-texto-suave">Talleres para 80 a 100 escolares.</p></div>
             <div class="tile caja p-5"><div class="text-[13px] font-bold text-embs">Agosto</div><h3 class="my-2 text-xl font-bold">Neuralia II</h3><p class="text-[15px] leading-normal text-texto-suave">Congreso de Neurociencias.</p></div>
-            <div class="hot caja p-5"><div class="text-[13px] font-bold text-embs-suave">Octubre</div><h3 class="my-2 text-xl font-bold">BioMotion IV</h3><p class="text-[15px] leading-normal text-embs-suave">Congreso Internacional de Biomecánica.</p></div>
+            <div class="tile caja p-5"><div class="text-[13px] font-bold text-embs">Octubre</div><h3 class="my-2 text-xl font-bold">BioMotion IV</h3><p class="text-[15px] leading-normal text-texto-suave">Congreso Internacional de Biomecánica.</p></div>
           </div>
         </div>
 
         <!-- 3 · Proyectos -->
-        <div class="flex flex-wrap items-center gap-10" role="group" aria-roledescription="diapositiva" aria-label={`3 de ${total}`} data-slide hidden>
+        <div class="slide flex flex-wrap items-center gap-8 md:gap-10" role="group" aria-roledescription="diapositiva" aria-label={`3 de ${total}`} data-slide>
           <div class="min-w-0 flex-[1_1_380px]">
             <span class="pill">Proyectos e investigación</span>
             <h2 class="mt-5 mb-4 text-[clamp(34px,4.4vw,52px)] leading-[1.05] font-bold tracking-tight">Del aula al prototipo</h2>
@@ -70,7 +85,7 @@ const total = 4;
         </div>
 
         <!-- 4 · Tesorería -->
-        <div class="flex flex-wrap items-center gap-10" role="group" aria-roledescription="diapositiva" aria-label={`4 de ${total}`} data-slide hidden>
+        <div class="slide flex flex-wrap items-center gap-8 md:gap-10" role="group" aria-roledescription="diapositiva" aria-label={`4 de ${total}`} data-slide>
           <div class="min-w-0 flex-[999_1_520px]">
             <span class="pill">Tesorería</span>
             <h2 class="mt-5 mb-4 text-[clamp(34px,4.4vw,52px)] leading-[1.05] font-bold tracking-tight">Un capítulo sostenible y transparente</h2>
@@ -116,8 +131,11 @@ const total = 4;
     const mostrar = (n: number) => {
       actual = (n + slides.length) % slides.length;
       slides.forEach((s, i) => {
-        s.hidden = i !== actual;
-        s.classList.toggle('slide-activa', i === actual);
+        const on = i === actual;
+        s.classList.toggle('slide-visible', on);
+        s.classList.toggle('slide-activa', on);
+        s.inert = !on;
+        s.setAttribute('aria-hidden', String(!on));
       });
       puntos.forEach((p, i) => {
         const barra = p.firstElementChild as HTMLElement;

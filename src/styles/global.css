@@ -20,7 +20,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  section[id] { scroll-margin-top: 96px; }
+  section[id] { scroll-margin-top: 90px; }
   body { @apply bg-fondo font-sans text-tinta antialiased; }
   h1, h2, h3 { @apply font-display; }
   a { @apply text-embs; }
@@ -97,6 +97,7 @@
   z-index: 0;
   height: auto;
   user-select: none;
+  @media (width < 48rem) { display: none; }
 }
 @utility blob {
   position: absolute;
@@ -140,3 +141,7 @@
   &:hover :is(p, li, .text-texto-suave) { color: #F3B8F2; }
   & :is(h3, div, p, span, a, li) { transition: color 0.35s ease; }
 }
+
+/* Diapositivas apiladas en la misma celda: el carrusel no salta de altura */
+.slide { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+.slide.slide-visible { visibility: visible; opacity: 1; }

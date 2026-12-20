@@ -8,24 +8,26 @@ import { equipo, advisor } from '../data/contenido';
 
 const iniciales = (n: string) => n.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('');
 ---
-<section id="equipo" class="relative py-16">
+<section id="equipo" class="relative py-12 md:py-16">
   <Deco src={adn} style="width:190px;top:190px;left:8%" />
   <Deco src={molecula} style="width:300px;top:30px;right:8%" />
   <div class="contenedor">
     <Encabezado etiqueta="Directiva 2027" titulo="Nuestro equipo" />
     <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-[22px]">
       {equipo.map((p) => (
-        <article class:list={[p.destacado ? 'hot !rounded-3xl' : 'glass', 'caja p-5']}>
+        <article class="glass caja grid grid-cols-[84px_1fr] items-start gap-4 p-4 sm:block sm:p-5">
           {p.foto ? (
-            <Image src={p.foto} alt={p.nombre} widths={[400, 720]} sizes="(min-width: 1024px) 340px, 100vw" class="block aspect-[4/3] w-full rounded-2xl object-cover object-[center_20%]" />
+            <Image src={p.foto} alt={p.nombre} widths={[400, 720]} sizes="(min-width: 1024px) 340px, 100vw" class="block aspect-square w-full rounded-2xl object-cover object-[center_20%] sm:aspect-[4/3]" />
           ) : (
             // Sin foto todavía: se muestran las iniciales
-            <div class="flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-embs/10 font-display text-5xl font-bold text-embs/60" aria-hidden="true">{iniciales(p.nombre)}</div>
+            <div class="flex aspect-square sm:aspect-[4/3] w-full items-center justify-center rounded-2xl bg-embs/10 font-display text-5xl font-bold text-embs/60" aria-hidden="true">{iniciales(p.nombre)}</div>
           )}
-          <div class:list={['mt-4 text-[13px] font-bold tracking-wider uppercase', p.destacado ? 'text-embs-suave' : 'text-embs']}>{p.cargo}</div>
-          <h3 class="mt-1 mb-2 text-xl font-bold">{p.nombre}</h3>
-          <p class:list={['mb-2.5 text-sm leading-relaxed', p.destacado ? 'text-embs-suave' : 'text-texto-suave']}>{p.bio}</p>
-          {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener" class:list={['text-sm font-semibold', p.destacado && '!text-white']}>LinkedIn ↗</a>}
+          <div>
+          <div class="text-xs font-bold tracking-wider text-embs uppercase sm:mt-4 sm:text-[13px]">{p.cargo}</div>
+          <h3 class="mt-1 mb-2 text-lg font-bold sm:text-xl">{p.nombre}</h3>
+          <p class="mb-2.5 text-sm leading-relaxed text-texto-suave">{p.bio}</p>
+          {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener" class="text-sm font-semibold">LinkedIn ↗</a>}
+          </div>
         </article>
       ))}
     </div>

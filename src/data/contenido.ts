@@ -16,7 +16,8 @@ export const sitio = {
   planPdf: 'https://drive.google.com/file/d/1bqsqGhh_22LBEM7OxAij-iFPlw9AruEh/view',
   // Completa cuando se confirme
   fechaVotacion: '[FECHA]',
-  enlaceVotacion: '#votar', // reemplazar por el enlace oficial de votación
+  enlaceVotacion: 'https://voting.vtools.ieee.org/',
+  lista: 'Lista N.º 1',
 };
 
 export const navegacion = [
@@ -32,7 +33,7 @@ export const cifrasHero = [
   { valor: '12–16', texto: 'actividades académicas' },
   { valor: '3', texto: 'eventos emblemáticos' },
   { valor: '2', texto: 'proyectos aplicados' },
-  { valor: '50+', texto: 'miembros EMBS vigentes', destacado: true },
+  { valor: '50+', texto: 'miembros EMBS vigentes' },
 ];
 
 export const mision =
@@ -58,7 +59,7 @@ export const metas = [
   { valor: '2', texto: 'jornadas STEM, una en provincia' },
   { valor: '50+', texto: 'miembros IEEE EMBS vigentes' },
   { valor: '80+', texto: 'integrantes en la comunidad' },
-  { valor: '2', texto: 'postulaciones a fondos IEEE', destacado: true },
+  { valor: '2', texto: 'postulaciones a fondos IEEE' },
 ];
 
 export const lineas = [
@@ -92,7 +93,7 @@ export const lineas = [
 ];
 
 export const eventos = [
-  { fecha: 'Octubre · Congreso', titulo: 'BioMotion IV', texto: 'Congreso Internacional de Biomecánica con 6 a 10 ponentes nacionales e internacionales.', destacado: true },
+  { fecha: 'Octubre · Congreso', titulo: 'BioMotion IV', texto: 'Congreso Internacional de Biomecánica con 6 a 10 ponentes nacionales e internacionales.' },
   { fecha: 'Agosto · Congreso', titulo: 'Neuralia II', texto: 'Congreso de Neurociencias: interfaces cerebro-computadora, neuroimagen y neurorrehabilitación.' },
   { fecha: 'Abril · STEM', titulo: 'National Biomechanics Day 2027', texto: 'Talleres y demostraciones para 80 a 100 escolares en UPC Monterrico.' },
   { fecha: 'Mayo–junio · Formación', titulo: 'Bootcamp computacional', texto: 'Python orientado a objetos, Git y GitHub, y procesamiento de bioseñales.' },
@@ -139,9 +140,10 @@ export const hojaDeRuta = [
 ];
 
 export const pasosVotar = [
-  { titulo: 'Ingresa al sistema', texto: 'Entra con tu cuenta IEEE el día de la elección.' },
-  { titulo: 'Busca IEEE EMBS UPC', texto: 'Selecciona la elección de la directiva 2027.' },
-  { titulo: 'Vota por nuestra lista', texto: 'Marca la lista de Rosángela Yampufé y confirma.' },
+  { titulo: 'Ingresa a IEEE vTools Voting', texto: 'Entra a voting.vtools.ieee.org', enlace: 'https://voting.vtools.ieee.org/' },
+  { titulo: 'Inicia sesión', texto: 'Usa tu cuenta de IEEE.' },
+  { titulo: 'Selecciona la Lista N.º 1', texto: 'En la elección de la Directiva IEEE EMBS UPC, periodo 2027.' },
+  { titulo: 'Guarda tu selección', texto: '¡Contamos contigo!' },
 ];
 
 export const redes = [
