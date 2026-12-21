@@ -158,7 +158,7 @@ export const hojaDeRuta = [
 ];
 
 export const pasosVotar = [
-  { titulo: 'Ingresa a IEEE vTools Voting', texto: 'Entra a voting.vtools.ieee.org', enlace: 'https://voting.vtools.ieee.org/' },
+  { titulo: 'Ingresa a IEEE vTools Voting', texto: 'voting.vtools.ieee.org', enlace: 'https://voting.vtools.ieee.org/' },
   { titulo: 'Inicia sesión', texto: 'Usa tu cuenta de IEEE.' },
   { titulo: 'Selecciona la Lista N.º 1', texto: 'En la elección de la Directiva IEEE EMBS UPC, periodo 2027.' },
   { titulo: 'Guarda tu selección', texto: '¡Contamos contigo!' },
