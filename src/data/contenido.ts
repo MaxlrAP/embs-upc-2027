@@ -16,7 +16,7 @@ export const sitio = {
     'Plan de trabajo 2027 de la lista encabezada por Rosángela Yampufé para IEEE EMBS UPC: formación técnica, proyectos reales, vínculos con la industria y gestión transparente.',
   planPdf: 'https://drive.google.com/file/d/1bqsqGhh_22LBEM7OxAij-iFPlw9AruEh/view',
   // Completa cuando se confirme
-  fechaVotacion: '[FECHA]',
+  fechaVotacion: '22 y 23 de diciembre de 2026',
   enlaceVotacion: 'https://voting.vtools.ieee.org/',
   lista: 'Lista N.º 1',
 };
