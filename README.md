@@ -34,5 +34,4 @@ Sin foto se muestran sus iniciales. Astro convierte las fotos a WebP (Web Pictur
 2. En vercel.com → *Add New → Project* → importa el repositorio. Vercel detecta Astro solo; no hay que configurar nada.
 3. Cada `git push` vuelve a publicar la página.
 
-Fotos: Unsplash y Pexels (licencias gratuitas).
 Designed by Alejandro Pari - Maxl · [GitHub @MaxlrAP](https://github.com/MaxlrAP)
