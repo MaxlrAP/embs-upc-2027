@@ -4,7 +4,24 @@ import adn from '../assets/deco/adn.svg';
 import molecula from '../assets/deco/molecula.svg';
 import ecg from '../assets/deco/ecg.svg';
 import Deco from './Deco.astro';
-import laboratorio from '../assets/fotos/laboratorio.jpg';
+import foto1 from '../assets/portada/foto1.jpg';
+import foto2 from '../assets/portada/foto2.jpg';
+import foto3 from '../assets/portada/foto3.jpg';
+import foto4 from '../assets/portada/foto4.jpg';
+import foto5 from '../assets/portada/foto5.jpg';
+import foto6 from '../assets/portada/foto6.jpg';
+import foto7 from '../assets/portada/foto7.jpg';
+
+// Fotos de la portada: se van turnando con un fundido. "foco" = qué parte de la foto queda a la vista.
+const fotosPortada = [
+  { src: foto1, foco: '50% 40%' },  // charla en el auditorio
+  { src: foto2, foco: '72% 55%' },  // exposición National Biomechanics Day en colegio
+  { src: foto3, foco: '68% 55%' },  // stand National Biomechanics Day
+  { src: foto4, foco: '50% 60%' },  // equipo con estudiantes en el aula
+  { src: foto5, foco: '50% 62%' },  // actividad navideña
+  { src: foto6, foco: '50% 45%' },  // prototipo con Arduino y panel web
+  { src: foto7, foco: '50% 80%' },  // mascota EMBS
+];
 import { inicio, sitio } from '../data/contenido';
 ---
 <section class="relative pt-5 pb-10 md:pt-10 md:pb-16" aria-label="Inicio">
@@ -15,8 +32,10 @@ import { inicio, sitio } from '../data/contenido';
   <div class="contenedor">
     <div class="glass relative overflow-hidden !rounded-[28px] sm:!rounded-[32px]">
       <!-- Foto integrada al panel: se desvanece hacia el texto -->
-      <div class="foto-inicio pointer-events-none h-52 sm:h-64 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[56%]" aria-hidden="true">
-        <Image src={laboratorio} alt="" widths={[640, 1000, 1400]} sizes="(min-width: 768px) 50vw, 100vw" class="h-full w-full object-cover object-[60%_45%]" loading="eager" fetchpriority="high" />
+      <div class="foto-inicio pointer-events-none relative h-52 sm:h-64 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[56%]" aria-hidden="true" data-fotos>
+        {fotosPortada.map((f, i) => (
+          <Image src={f.src} alt="" widths={[640, 1000, 1400]} sizes="(min-width: 768px) 56vw, 100vw" class:list={['foto-portada absolute inset-0 h-full w-full object-cover', i === 0 && 'visible']} style={`object-position:${f.foco}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+        ))}
       </div>
       <div class="relative px-5 pb-6 -mt-10 sm:px-10 sm:pb-10 md:mt-0 md:max-w-[58%] md:py-14 lg:px-12 lg:py-16">
         <span class="pill">Elecciones IEEE EMBS UPC · Gestión 2027</span>
@@ -32,3 +51,18 @@ import { inicio, sitio } from '../data/contenido';
     </div>
   </div>
 </section>
+
+<script>
+  // Turna las fotos cada 5 s; si el usuario pidió reducir movimiento, se queda en la primera.
+  const caja = document.querySelector<HTMLElement>('[data-fotos]');
+  const fotos = caja ? [...caja.querySelectorAll<HTMLImageElement>('.foto-portada')] : [];
+  if (fotos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      fotos[i].classList.remove('visible');
+      i = (i + 1) % fotos.length;
+      fotos[i].classList.add('visible');
+    }, 5000);
+  }
+</script>
