@@ -19,7 +19,8 @@ npm run preview  # revisa la versión final
 | Todos los textos, metas, eventos, equipo, enlaces | `src/data/contenido.ts` |
 | Fecha y enlace de votación | `sitio.fechaVotacion` y `sitio.enlaceVotacion` en `contenido.ts` |
 | Colores, vidrio (glass), fuentes | `src/styles/global.css` (bloque `@theme` y utilidades) |
-| Diapositivas del carrusel | `src/components/Carrusel.astro` |
+| Portada | `src/components/Inicio.astro` |
+| Tarjetas de propuestas | `propuestas` en `src/data/contenido.ts` |
 | Fotos | `src/assets/fotos/` |
 | Elementos 3D de fondo (ADN, molécula, ECG) | `src/assets/deco/` |
 

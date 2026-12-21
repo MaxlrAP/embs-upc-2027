@@ -3,26 +3,33 @@ import Deco from './Deco.astro';
 import molecula from '../assets/deco/molecula.svg';
 import { pasosVotar, sitio } from '../data/contenido';
 ---
-<section id="votar" class="relative pt-12 pb-16 md:pt-16 md:pb-22">
-  <Deco src={molecula} style="width:320px;top:30px;right:11%" />
+<section id="votar" class="relative pt-10 pb-14 md:pt-16 md:pb-20">
+  <Deco src={molecula} style="width:300px;top:20px;right:11%" />
   <div class="contenedor">
-    <div class="hot !rounded-[32px] px-6 py-14 text-center sm:px-10">
-      <h2 class="mb-3 text-[clamp(34px,4vw,46px)] font-bold">¿Cómo votar?</h2>
-      <p class="mx-auto mb-9 max-w-[620px] text-lg leading-relaxed text-embs-suave">
-        Si eres miembro de IEEE EMBS UPC, tu voto define la gestión 2027. Vota por la <strong class="text-white">{sitio.lista}</strong>. Fecha de votación: {sitio.fechaVotacion}.
-      </p>
-      <ol class="mb-9 grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-[22px] text-left">
+    <div class="hot !rounded-[28px] px-5 py-9 sm:!rounded-[32px] sm:px-10 sm:py-12">
+      <div class="text-center">
+        <h2 class="mb-3 text-[clamp(30px,4vw,44px)] font-bold">¿Cómo votar?</h2>
+        <p class="mx-auto mb-7 max-w-[640px] text-[17px] leading-relaxed text-embs-suave sm:mb-9">
+          La votación se realiza en la plataforma IEEE vTools Voting con tu cuenta de IEEE. Busca la <strong class="text-white">{sitio.lista}</strong> en la elección de la Directiva IEEE EMBS UPC.
+        </p>
+      </div>
+      <ol class="mb-7 grid grid-cols-1 gap-3 sm:mb-9 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         {pasosVotar.map((p, i) => (
-          <li class="tile !bg-white/60 p-6 text-tinta">
-            <div class="font-display text-[32px] font-bold text-embs">{i + 1}</div>
-            <div class="my-1.5 font-bold">{p.titulo}</div>
-            {p.enlace
-              ? <a href={p.enlace} target="_blank" rel="noopener" class="text-[15px] font-semibold break-all">{p.texto} ↗</a>
-              : <div class="text-[15px] leading-normal text-texto-suave">{p.texto}</div>}
+          <li class="tile !bg-white/60 flex gap-4 p-4 text-tinta sm:block sm:p-6">
+            <div class="font-display text-[28px] leading-none font-bold text-embs sm:mb-2 sm:text-[32px]">{i + 1}</div>
+            <div>
+              <div class="mb-1 font-bold">{p.titulo}</div>
+              {p.enlace
+                ? <a href={p.enlace} target="_blank" rel="noopener" class="text-[15px] font-semibold break-all">{p.texto} ↗</a>
+                : <div class="text-[15px] leading-normal text-texto-suave">{p.texto}</div>}
+            </div>
           </li>
         ))}
       </ol>
-      <a href={sitio.enlaceVotacion} target="_blank" rel="noopener" class="inline-block rounded-[14px] bg-white px-8 py-[18px] font-bold !text-embs-oscuro no-underline hover:bg-embs-suave">Ir a votar ↗</a>
+      <div class="flex flex-col items-center gap-3 text-center">
+        <a href={sitio.enlaceVotacion} target="_blank" rel="noopener" class="inline-block rounded-[14px] bg-white px-7 py-4 font-bold !text-embs-oscuro no-underline hover:bg-embs-suave">Ir a la plataforma de votación ↗</a>
+        <p class="max-w-[560px] text-sm leading-relaxed text-embs-suave">Las fechas de votación se publicarán cuando el Comité Electoral IEEE UPC las confirme.</p>
+      </div>
     </div>
   </div>
 </section>

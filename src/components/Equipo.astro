@@ -8,7 +8,7 @@ import { equipo, advisor } from '../data/contenido';
 
 const iniciales = (n: string) => n.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('');
 ---
-<section id="equipo" class="relative py-12 md:py-16">
+<section id="equipo" class="relative py-10 md:py-16">
   <Deco src={adn} style="width:190px;top:190px;left:8%" />
   <Deco src={molecula} style="width:300px;top:30px;right:8%" />
   <div class="contenedor">
@@ -31,13 +31,14 @@ const iniciales = (n: string) => n.split(' ').filter(Boolean).slice(0, 2).map((p
         </article>
       ))}
     </div>
-    <article class="glass mt-[22px] flex flex-wrap items-center justify-between gap-5 p-7">
-      <div class="min-w-0 flex-[1_1_520px]">
-        <div class="text-[13px] font-bold tracking-wider text-embs uppercase">Advisor</div>
-        <h3 class="mt-1.5 mb-2 text-[22px] font-bold">{advisor.nombre}</h3>
-        <p class="text-[15px] leading-relaxed text-texto-suave">{advisor.bio}</p>
+    <article class="glass caja mt-[22px] grid grid-cols-[84px_1fr] items-start gap-4 p-4 sm:flex sm:items-center sm:flex-wrap sm:gap-6 sm:p-6">
+      <Image src={advisor.foto} alt={advisor.nombre} widths={[200, 400]} sizes="(min-width: 640px) 128px, 84px" class="block aspect-square w-full rounded-2xl object-cover object-[center_25%] sm:w-32" />
+      <div class="min-w-0 sm:flex-[1_1_420px]">
+        <div class="text-xs font-bold tracking-wider text-embs uppercase sm:text-[13px]">Advisor</div>
+        <h3 class="mt-1 mb-2 text-lg font-bold sm:text-[22px]">{advisor.nombre}</h3>
+        <p class="text-sm leading-relaxed text-texto-suave sm:text-[15px]">{advisor.bio}</p>
       </div>
-      <a href={advisor.linkedin} target="_blank" rel="noopener" class="rounded-full bg-embs px-5 py-3 text-sm font-bold !text-white no-underline hover:bg-embs-oscuro">LinkedIn ↗</a>
+      <a href={advisor.linkedin} target="_blank" rel="noopener" class="col-span-2 justify-self-start rounded-full bg-embs px-5 py-3 text-sm font-bold !text-white no-underline hover:bg-embs-oscuro">LinkedIn ↗</a>
     </article>
   </div>
 </section>

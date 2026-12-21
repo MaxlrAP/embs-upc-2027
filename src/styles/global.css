@@ -145,3 +145,17 @@
 /* Diapositivas apiladas en la misma celda: el carrusel no salta de altura */
 .slide { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
 .slide.slide-visible { visibility: visible; opacity: 1; }
+
+.caja:hover .icono { background: rgb(255 255 255 / .2); box-shadow: none; }
+
+/* Foto de la portada: fundido hacia el texto (abajo en celular, a la izquierda en escritorio) */
+.foto-inicio {
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+}
+@media (width >= 48rem) {
+  .foto-inicio {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / .12) 16%, rgb(0 0 0 / .55) 36%, #000 62%);
+            mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / .12) 16%, rgb(0 0 0 / .55) 36%, #000 62%);
+  }
+}

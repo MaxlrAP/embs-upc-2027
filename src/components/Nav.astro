@@ -1,13 +1,16 @@
 ---
 import { navegacion } from '../data/contenido';
+import logoUpc from '../assets/logo-upc.png';
+import logoEmbs from '../assets/logo-embs.png';
 ---
 <header class="sticky top-0 z-30 pt-3 md:pt-4">
   <div class="contenedor">
     <div class="glass !rounded-[28px] py-2.5 pr-2.5 pl-4 lg:!rounded-full lg:py-3 lg:pr-3.5 lg:pl-5" data-menu>
       <div class="flex items-center justify-between gap-3">
-        <a href="#inicio" class="flex min-w-0 items-center gap-2.5 font-bold !text-tinta no-underline" aria-label="Volver al inicio">
-          <span class="rounded-[10px] bg-embs px-2.5 py-1.5 font-display text-sm text-white">EMBS</span>
-          <span class="hidden sm:inline">IEEE EMBS UPC · 2027</span><span class="sm:hidden">UPC 2027</span>
+        <a href="#inicio" class="flex min-w-0 items-center gap-3 no-underline sm:gap-4" aria-label="UPC · IEEE EMBS · Volver al inicio">
+          <img src={logoUpc.src} width={logoUpc.width} height={logoUpc.height} alt="UPC" class="h-9 w-auto lg:h-10" />
+          <span class="h-8 w-px bg-embs/30 lg:h-9" aria-hidden="true"></span>
+          <img src={logoEmbs.src} width={logoEmbs.width} height={logoEmbs.height} alt="IEEE EMBS" class="h-10 w-auto lg:h-11" />
         </a>
         <nav aria-label="Secciones" class="hidden gap-5 text-sm font-medium lg:flex">
           {navegacion.map((l) => <a href={l.href} class="!text-tinta no-underline hover:!text-embs">{l.texto}</a>)}
@@ -20,7 +23,7 @@ import { navegacion } from '../data/contenido';
         </div>
       </div>
       <nav id="menu-movil" aria-label="Secciones" class="hidden flex-col gap-1 pt-3 pb-1 lg:!hidden" data-menu-lista>
-        {navegacion.map((l) => <a href={l.href} class="rounded-xl px-3 py-2.5 font-medium !text-tinta no-underline hover:bg-white/60">{l.texto}</a>)}
+        {[...navegacion, { texto: 'Cómo votar', href: '#votar' }].map((l) => <a href={l.href} class="rounded-xl px-3 py-3 font-medium !text-tinta no-underline hover:bg-white/60">{l.texto}</a>)}
       </nav>
     </div>
   </div>

@@ -5,6 +5,7 @@ import carla from '../assets/fotos/carla-vilchez.jpg';
 import jose from '../assets/fotos/jose-barrera.jpg';
 import sami from '../assets/fotos/sami-figueroa.jpg';
 import andrea from '../assets/fotos/andrea-paz.jpg';
+import sergio from '../assets/fotos/sergio-salas.jpg';
 import arduino from '../assets/fotos/arduino.jpg';
 import resonancia from '../assets/fotos/resonancia.jpg';
 import protesis from '../assets/fotos/protesis.jpg';
@@ -21,13 +22,29 @@ export const sitio = {
 };
 
 export const navegacion = [
-  { texto: 'Equipo', href: '#equipo' },
-  { texto: 'Propósito', href: '#proposito' },
-  { texto: 'Metas', href: '#metas' },
-  { texto: 'Líneas', href: '#lineas' },
-  { texto: 'Actividades', href: '#actividades' },
-  { texto: 'Finanzas', href: '#finanzas' },
+  { texto: 'Inicio', href: '#inicio' },
+  { texto: 'Nuestro equipo', href: '#equipo' },
+  { texto: 'Propuestas', href: '#propuestas' },
 ];
+
+export const inicio = {
+  descripcion:
+    'Conoce al equipo y las propuestas de IEEE EMBS UPC 2027: investigación, formación técnica, innovación biomédica y oportunidades para nuestra comunidad estudiantil.',
+};
+
+// Íconos: investigacion, formacion, eventos, oportunidades, comunidad (dibujados en Propuestas.astro)
+export const propuestas = [
+  { numero: '01', icono: 'investigacion', titulo: 'Investigación e innovación', texto: 'Desarrollar dos proyectos biomédicos aplicados, con mentorías especializadas, seguimiento técnico y resultados documentados.' },
+  { numero: '02', icono: 'formacion', titulo: 'Formación académica', texto: 'Promover talleres especializados, webinars y un bootcamp de Python, Git y procesamiento de bioseñales.' },
+  { numero: '03', icono: 'eventos', titulo: 'Congresos y eventos', texto: 'Impulsar BioMotion IV, Neuralia II y National Biomechanics Day 2027, fortaleciendo la divulgación científica y la colaboración académica.' },
+  { numero: '04', icono: 'oportunidades', titulo: 'Oportunidades profesionales', texto: 'Gestionar visitas técnicas a empresas del sector biomédico y clínicas, promover el networking y concretar al menos seis alianzas o colaboraciones con instituciones académicas, empresas y profesionales.' },
+  { numero: '05', icono: 'comunidad', titulo: 'Comunidad e impacto social', texto: 'Alcanzar al menos 50 miembros IEEE EMBS activos, fortalecer el voluntariado y desarrollar jornadas educativas STEM para escolares.' },
+];
+
+export const plan = {
+  titulo: 'Conoce nuestro Plan de Trabajo 2027',
+  texto: 'Nuestra propuesta reúne objetivos medibles, actividades académicas, proyectos de investigación, alianzas estratégicas e iniciativas para fortalecer IEEE EMBS UPC.',
+};
 
 export const cifrasHero = [
   { valor: '12–16', texto: 'actividades académicas' },
@@ -112,18 +129,19 @@ export const finanzas = [
 
 // Para agregar una foto: guárdala en src/assets/fotos e impórtala arriba, como la de Marcos.
 export const equipo = [
-  { cargo: 'Presidenta', nombre: 'Rosángela Yampufé Pacheco', bio: 'Secretaria de IEEE EMBS UPC en 2026. Top 5 en la Ideatón BioSolve 2025 y póster reconocido en el IEEE ISC R9 2026.', foto: rosangela },
-  { cargo: 'Vicepresidenta', nombre: 'Carla Vílchez Lapa', bio: 'Secretaria y vicepresidenta en 2026, subdirectora de RAS Insight y finalista de PASKA y BioSolve 2025.', linkedin: 'https://www.linkedin.com/in/carla-alessandra-vilchez-lapa-7849a52b8/', foto: carla },
+  { cargo: 'Presidenta', nombre: 'Rosángela Yampufé Pacheco', bio: 'Vicepresidenta de IEEE EMBS UPC 2026, subdirectora de RAS Insight y finalista de PASKA y BioSolve 2025. Comprometida con la investigación, innovación biomédica y el liderazgo estudiantil.', foto: rosangela },
+  { cargo: 'Vicepresidenta', nombre: 'Carla Vílchez Lapa', bio: 'Secretaria y coordinadora de Logística de IEEE EMBS UPC 2026, ganadora del Best Poster en el ISC R9 2026. Busca unir hardware, software y práctica clínica para crear soluciones biomédicas con impacto real.', linkedin: 'https://www.linkedin.com/in/carla-alessandra-vilchez-lapa-7849a52b8/', foto: carla },
   { cargo: 'Vicepresidente', nombre: 'José Barrera Escobar', bio: 'Más de tres años en IEEE; fue vicepresidente y director de Proyectos de la Rama Estudiantil IEEE UPC.', foto: jose },
-  { cargo: 'Secretaria', nombre: 'Sami Figueroa López', bio: 'Enfocada en biomateriales, con experiencia en investigación, redacción científica y hackathons.', linkedin: 'https://www.linkedin.com/in/sami-danna-victoria-figueroa-l%C3%B3pez-859595376/', foto: sami },
-  { cargo: 'Tesorero', nombre: 'Marcos Pari Menéndez', bio: 'Coordinador de Proyectos e Investigación en 2026, becario de Beca 18 y fundador de KUBO Studio. Busca una gestión financiera ordenada, transparente y sostenible.', linkedin: 'https://www.linkedin.com/in/alejandroparimenendez/', foto: marcos },
-  { cargo: 'Webmaster', nombre: 'Andrea Paz Gómez', bio: 'Interesada en biomecánica y prótesis, con experiencia en gestión digital, diseño de contenido y programación.', linkedin: 'https://www.linkedin.com/in/andrea-paz-2598133a0/', foto: andrea },
+  { cargo: 'Secretaria', nombre: 'Sami Figueroa López', bio: 'Voluntaria de Proyectos en IEEE EMBS UPC 2026, expositora en IEEE ISC R9 y finalista de PASKA 2026. Enfocada en biomateriales, biofabricación e investigación biomédica aplicada con impacto real.', linkedin: 'https://www.linkedin.com/in/sami-danna-victoria-figueroa-l%C3%B3pez-859595376/', foto: sami },
+  { cargo: 'Tesorero', nombre: 'Marcos Pari Menéndez', bio: 'Coordinador de Proyectos e Investigación de IEEE EMBS UPC 2026, becario de Beca 18 y fundador de KUBO Studio, startup de prótesis. Impulsará una tesorería transparente, ordenada y sostenible.', linkedin: 'https://www.linkedin.com/in/alejandroparimenendez/', foto: marcos },
+  { cargo: 'Webmaster', nombre: 'Andrea Paz Gómez', bio: 'Subcoordinadora de Marketing en IEEE EMBS UPC 2026. Postula a Webmaster en IEEE UPC 2027 con el objetivo de fortalecer la comunidad estudiantil, impulsar nuevos talentos y generar oportunidades reales.', linkedin: 'https://www.linkedin.com/in/andrea-paz-2598133a0/', foto: andrea },
 ];
 
 export const advisor = {
   nombre: 'Sergio Salas Arriarán',
-  bio: 'Director de la carrera de Ingeniería Biomédica de la UPC, magíster en Ingeniería Biomédica (PUCP) e integrante de la directiva profesional de IEEE EMBS Perú.',
+  bio: 'Director de Ingeniería Biomédica UPC, magíster en Ingeniería Biomédica y candidato a doctor en Educación. Investigador y docente con trayectoria en innovación tecnológica y liderazgo académico.',
   linkedin: 'https://www.linkedin.com/in/sergio-salas-arriar%C3%A1n-23256b88/',
+  foto: sergio,
 };
 
 export const hojaDeRuta = [

@@ -1,0 +1,34 @@
+---
+import Encabezado from './Encabezado.astro';
+import { propuestas } from '../data/contenido';
+
+// Íconos de línea (24×24), mismo trazo para todos
+const iconos: Record<string, string> = {
+  investigacion: '<path d="M9 3h6M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.5 14h9"/>',
+  formacion: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.2V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.8"/><path d="M22 9v6"/>',
+  eventos: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3M8 17.5h6"/>',
+  oportunidades: '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18M12 11v3"/>',
+  comunidad: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15 14.4c2.6-.6 4.9.9 5.5 4.6"/>',
+};
+---
+<section id="propuestas" class="relative py-10 md:py-16">
+  <div class="contenedor">
+    <Encabezado etiqueta="Propuestas 2027" titulo="Nuestras propuestas" />
+    <ol class="-mt-2 grid grid-cols-1 gap-3 sm:gap-5 md:grid-cols-6">
+      {propuestas.map((p, i) => (
+        <li class:list={['glass caja flex gap-4 p-4 sm:flex-col sm:gap-0 sm:p-7', i < 3 ? 'md:col-span-2' : 'md:col-span-3']}>
+          <div class="flex shrink-0 items-start justify-between sm:mb-5">
+            <span class="icono flex size-12 items-center justify-center rounded-2xl bg-embs text-white shadow-[0_10px_24px_-8px_rgb(152_29_151/.6)] sm:size-14">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconos[p.icono]} />
+            </span>
+            <span class="hidden font-display text-3xl font-bold text-embs/25 sm:block">{p.numero}</span>
+          </div>
+          <div class="min-w-0">
+            <h3 class="mb-1.5 text-lg leading-snug font-bold sm:mb-2 sm:text-xl">{p.titulo}</h3>
+            <p class="text-[15px] leading-relaxed text-texto-suave">{p.texto}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
